@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pontieri.eu — Transform your business with GenAI</title>
+<meta name="description" content="Transform your business with GenAI. Contact: info@pontieri.eu">
+<meta name="theme-color" content="#050608">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg-0:        #02030a;
+    --bg-1:        #050608;
+    --bg-glow:     #0a0d1c;
+    --fg:          rgba(255, 255, 255, 0.94);
+    --fg-dim:      rgba(255, 255, 255, 0.48);
+    --neon-cyan:   #00e6ff;
+    --neon-magenta:#ff2eb3;
+    --neon-violet: #7a5cff;
+    --neon-mint:   #5cffc9;
+    --neon-amber:  #ffb86b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: var(--bg-1);
+    color: var(--fg);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 55%, var(--bg-glow) 0%, var(--bg-1) 55%, var(--bg-0) 100%);
+    font-family: 'Instrument Serif', 'Times New Roman', serif;
+  }
+
+  /* film grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: -50%;
+    pointer-events: none;
+    z-index: 5;
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 220px 220px;
+  }
+
+  /* vignette */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 4;
+    background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.55) 100%);
+  }
+
+  /* ---------- splines ---------- */
+  .splines {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+  }
+
+  .fiber {
+    fill: none;
+    stroke-width: 1.1;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 12px currentColor);
+    opacity: 0;
+    animation: fiber-in 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .fiber.thin  { stroke-width: 0.55; opacity: 0; }
+  .fiber.bold  { stroke-width: 1.6; }
+
+  .fiber.f1 { animation-delay: 0.15s; }
+  .fiber.f2 { animation-delay: 0.40s; }
+  .fiber.f3 { animation-delay: 0.65s; }
+  .fiber.f4 { animation-delay: 0.90s; }
+  .fiber.f5 { animation-delay: 1.15s; }
+  .fiber.f6 { animation-delay: 0.55s; }
+  .fiber.f7 { animation-delay: 0.80s; }
+  .fiber.f8 { animation-delay: 1.30s; }
+
+  @keyframes fiber-in {
+    from { opacity: 0; }
+    to   { opacity: 0.82; }
+  }
+  .fiber.thin { animation-name: fiber-in-dim; }
+  @keyframes fiber-in-dim {
+    from { opacity: 0; }
+    to   { opacity: 0.42; }
+  }
+
+  /* traveling light pulses along the same curves */
+  .pulse {
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-dasharray: 55 1000;
+    stroke-dashoffset: 60;
+    filter: drop-shadow(0 0 6px currentColor) drop-shadow(0 0 16px currentColor) drop-shadow(0 0 30px currentColor);
+    animation: travel linear infinite;
+  }
+
+  .pulse.p1 { animation-duration:  9s; animation-delay:  0s; }
+  .pulse.p2 { animation-duration: 13s; animation-delay: -4s; }
+  .pulse.p3 { animation-duration: 11s; animation-delay: -2s; }
+  .pulse.p4 { animation-duration: 15s; animation-delay: -7s; }
+  .pulse.p5 { animation-duration: 12s; animation-delay: -1s; }
+  .pulse.p6 { animation-duration: 10s; animation-delay: -5s; }
+
+  @keyframes travel {
+    0%   { stroke-dashoffset:   60; }
+    100% { stroke-dashoffset: -1060; }
+  }
+
+  /* ---------- content ---------- */
+  .stage {
+    position: relative;
+    z-index: 3;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .tagline {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(2.3rem, 6.6vw, 5.8rem);
+    line-height: 1.02;
+    letter-spacing: -0.018em;
+    color: var(--fg);
+    max-width: 16ch;
+    opacity: 0;
+    animation: rise 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s forwards;
+  }
+
+  .tagline .accent {
+    background: linear-gradient(110deg,
+      var(--neon-cyan) 0%,
+      var(--neon-mint) 25%,
+      var(--neon-magenta) 65%,
+      var(--neon-violet) 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 22px rgba(0, 230, 255, 0.30))
+            drop-shadow(0 0 8px rgba(255, 46, 179, 0.20));
+    animation: hue-drift 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes hue-drift {
+    from { background-position: 0% 50%; }
+    to   { background-position: 100% 50%; }
+  }
+
+  .contact {
+    margin-top: clamp(2.4rem, 5.5vh, 4rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    animation: rise 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s forwards;
+  }
+
+  .hairline {
+    display: block;
+    width: 1px;
+    height: clamp(2.2rem, 5vh, 3.2rem);
+    margin-bottom: 1.6rem;
+    background: linear-gradient(180deg,
+      transparent 0%,
+      var(--neon-cyan) 45%,
+      var(--neon-magenta) 55%,
+      transparent 100%);
+    opacity: 0.65;
+  }
+
+  .email {
+    position: relative;
+    display: inline-block;
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-weight: 300;
+    font-size: clamp(0.85rem, 1.35vw, 1.05rem);
+    letter-spacing: 0.06em;
+    color: var(--fg);
+    text-decoration: none;
+    padding: 0.55rem 0.2rem;
+    transition: color 0.4s ease, text-shadow 0.4s ease, letter-spacing 0.5s ease;
+  }
+
+  .email::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      var(--neon-cyan) 30%,
+      var(--neon-magenta) 70%,
+      transparent 100%);
+    transform: scaleX(0.35);
+    transform-origin: center;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.4s ease;
+    opacity: 0.55;
+  }
+
+  .email:hover {
+    color: #ffffff;
+    letter-spacing: 0.075em;
+    text-shadow:
+      0 0 12px rgba(0, 230, 255, 0.55),
+      0 0 28px rgba(255, 46, 179, 0.30);
+  }
+
+  .email:hover::before {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  /* footer mark */
+  .mark {
+    position: fixed;
+    bottom: 1.6rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--fg-dim);
+    opacity: 0;
+    z-index: 3;
+    animation: fade-soft 2.2s ease 1.8s forwards;
+    user-select: none;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); filter: blur(8px); }
+    to   { opacity: 1; transform: translateY(0);    filter: blur(0); }
+  }
+  @keyframes fade-soft {
+    from { opacity: 0; }
+    to   { opacity: 0.40; }
+  }
+
+  /* respect motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01s !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01s !important;
+    }
+    .pulse { display: none; }
+    .fiber, .tagline, .contact, .mark { opacity: 1 !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="splines" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <path id="c1" pathLength="1000" d="M -120,220  C 240,180  500,720  920,520  S 1480,260  1750,340" />
+    <path id="c2" pathLength="1000" d="M -120,760  C 220,700  600,500  860,610  S 1320,820  1750,610" />
+    <path id="c3" pathLength="1000" d="M -120,420  C 260,470  560,200  820,310  S 1240,520  1750,400" />
+    <path id="c4" pathLength="1000" d="M  240,-120 C 280,200  720,420  600,710  S 380,980  520,1180" />
+    <path id="c5" pathLength="1000" d="M 1380,-120 C 1340,210 1080,360 1220,610  S 1460,910 1280,1180" />
+    <path id="c6" pathLength="1000" d="M -120,900  C 380,860  820,360  1120,460  S 1500,690  1750,560" />
+    <path id="c7" pathLength="1000" d="M -120,110  C 380,310  820,110  1220,260  S 1500,400  1750,210" />
+    <path id="c8" pathLength="1000" d="M -120,560  C 320,540  640,640  900,500  S 1280,360  1750,500" />
+  </defs>
+
+  <!-- soft glowing fibers -->
+  <use href="#c1" class="fiber f1"        style="color: var(--neon-cyan);"    />
+  <use href="#c2" class="fiber f2"        style="color: var(--neon-magenta);" />
+  <use href="#c3" class="fiber f3"        style="color: var(--neon-violet);"  />
+  <use href="#c4" class="fiber f4"        style="color: var(--neon-mint);"    />
+  <use href="#c5" class="fiber f5"        style="color: var(--neon-cyan);"    />
+  <use href="#c6" class="fiber f6 thin"   style="color: var(--neon-magenta);" />
+  <use href="#c7" class="fiber f7 thin"   style="color: var(--neon-amber);"   />
+  <use href="#c8" class="fiber f8 thin"   style="color: var(--neon-violet);"  />
+
+  <!-- traveling light packets -->
+  <use href="#c1" class="pulse p1" style="color: var(--neon-cyan);"    />
+  <use href="#c2" class="pulse p2" style="color: var(--neon-magenta);" />
+  <use href="#c3" class="pulse p3" style="color: var(--neon-violet);"  />
+  <use href="#c4" class="pulse p4" style="color: var(--neon-mint);"    />
+  <use href="#c5" class="pulse p5" style="color: #ffffff;"             />
+  <use href="#c8" class="pulse p6" style="color: var(--neon-amber);"   />
+</svg>
+
+<main class="stage">
+  <h1 class="tagline">Transform your business with <span class="accent">GenAI</span></h1>
+
+  <div class="contact">
+    <span class="hairline" aria-hidden="true"></span>
+    <a class="email" href="mailto:info@pontieri.eu">info@pontieri.eu</a>
+  </div>
+</main>
+
+<div class="mark" aria-hidden="true">pontieri.eu</div>
+
+</body>
+</html>
